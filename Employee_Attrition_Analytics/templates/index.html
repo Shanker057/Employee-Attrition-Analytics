@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | Employee Attrition Analytics{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Employee Attrition Analytics</h1>
+
+    <h2>Understand Employee Turnover Using Data Science</h2>
+
+    <p>
+        An interactive data science application that analyzes
+        employee attrition patterns using statistical analysis
+        and machine learning techniques.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="/dashboard" class="btn">Explore Dashboard</a>
+        <a href="/prediction" class="btn secondary">Predict Attrition</a>
+    </div>
+</section>
+
+<section class="features">
+
+    <div class="feature-card">
+        <h3>Data Analysis</h3>
+        <p>Analyze employee information and identify attrition patterns.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Statistical Analysis</h3>
+        <p>Understand relationships between employee characteristics and attrition.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Machine Learning</h3>
+        <p>Use a trained machine learning model to predict employee attrition.</p>
+    </div>
+
+</section>
+
+{% endblock %}

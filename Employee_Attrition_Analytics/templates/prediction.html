@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Attrition Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #243b55;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #243b55;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            text-align: center;
+            background: #e8f4ff;
+            border-radius: 5px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Employee Attrition Prediction</h1>
+    <p>Enter employee details to predict employee attrition.</p>
+
+    <form action="/predict" method="POST">
+
+        <h2>Employee Details</h2>
+
+        <div class="form-grid">
+
+            <div>
+                <label>Age</label>
+                <input type="number" name="Age" min="18" required>
+            </div>
+
+            <div>
+                <label>Business Travel</label>
+                <select name="BusinessTravel" required>
+                    <option value="Travel_Rarely">Travel Rarely</option>
+                    <option value="Travel_Frequently">Travel Frequently</option>
+                    <option value="Non-Travel">Non Travel</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Daily Rate</label>
+                <input type="number" name="DailyRate" min="0" required>
+            </div>
+
+            <div>
+                <label>Department</label>
+                <select name="Department" required>
+                    <option value="Sales">Sales</option>
+                    <option value="Research & Development">Research & Development</option>
+                    <option value="Human Resources">Human Resources</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Distance From Home</label>
+                <input type="number" name="DistanceFromHome" min="0" required>
+            </div>
+
+            <div>
+                <label>Education</label>
+                <input type="number" name="Education" min="1" max="5" required>
+            </div>
+
+            <div>
+                <label>Education Field</label>
+                <select name="EducationField" required>
+                    <option value="Life Sciences">Life Sciences</option>
+                    <option value="Other">Other</option>
+                    <option value="Medical">Medical</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Technical Degree">Technical Degree</option>
+                    <option value="Human Resources">Human Resources</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Environment Satisfaction</label>
+                <input type="number" name="EnvironmentSatisfaction" min="1" max="4" required>
+            </div>
+
+            <div>
+                <label>Gender</label>
+                <select name="Gender" required>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Hourly Rate</label>
+                <input type="number" name="HourlyRate" min="0" required>
+            </div>
+
+            <div>
+                <label>Job Involvement</label>
+                <input type="number" name="JobInvolvement" min="1" max="4" required>
+            </div>
+
+            <div>
+                <label>Job Level</label>
+                <input type="number" name="JobLevel" min="1" max="5" required>
+            </div>
+
+            <div>
+                <label>Job Role</label>
+                <select name="JobRole" required>
+                    <option>Sales Executive</option>
+                    <option>Research Scientist</option>
+                    <option>Laboratory Technician</option>
+                    <option>Manufacturing Director</option>
+                    <option>Healthcare Representative</option>
+                    <option>Manager</option>
+                    <option>Sales Representative</option>
+                    <option>Research Director</option>
+                    <option>Human Resources</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Job Satisfaction</label>
+                <input type="number" name="JobSatisfaction" min="1" max="4" required>
+            </div>
+
+            <div>
+                <label>Marital Status</label>
+                <select name="MaritalStatus" required>
+                    <option>Single</option>
+                    <option>Married</option>
+                    <option>Divorced</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Monthly Income</label>
+                <input type="number" name="MonthlyIncome" min="0" required>
+            </div>
+
+            <div>
+                <label>Monthly Rate</label>
+                <input type="number" name="MonthlyRate" min="0" required>
+            </div>
+
+            <div>
+                <label>Number of Companies Worked</label>
+                <input type="number" name="NumCompaniesWorked" min="0" required>
+            </div>
+
+            <div>
+                <label>Over Time</label>
+                <select name="OverTime" required>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Percent Salary Hike</label>
+                <input type="number" name="PercentSalaryHike" min="0" required>
+            </div>
+
+            <div>
+                <label>Performance Rating</label>
+                <input type="number" name="PerformanceRating" min="1" max="4" required>
+            </div>
+
+            <div>
+                <label>Relationship Satisfaction</label>
+                <input type="number" name="RelationshipSatisfaction" min="1" max="4" required>
+            </div>
+
+            <div>
+                <label>Stock Option Level</label>
+                <input type="number" name="StockOptionLevel" min="0" max="3" required>
+            </div>
+
+            <div>
+                <label>Total Working Years</label>
+                <input type="number" name="TotalWorkingYears" min="0" required>
+            </div>
+
+            <div>
+                <label>Training Times Last Year</label>
+                <input type="number" name="TrainingTimesLastYear" min="0" required>
+            </div>
+
+            <div>
+                <label>Work Life Balance</label>
+                <input type="number" name="WorkLifeBalance" min="1" max="4" required>
+            </div>
+
+            <div>
+                <label>Years At Company</label>
+                <input type="number" name="YearsAtCompany" min="0" required>
+            </div>
+
+            <div>
+                <label>Years In Current Role</label>
+                <input type="number" name="YearsInCurrentRole" min="0" required>
+            </div>
+
+            <div>
+                <label>Years Since Last Promotion</label>
+                <input type="number" name="YearsSinceLastPromotion" min="0" required>
+            </div>
+
+            <div>
+                <label>Years With Current Manager</label>
+                <input type="number" name="YearsWithCurrManager" min="0" required>
+            </div>
+
+        </div>
+
+        <button type="submit">Predict Employee Attrition</button>
+
+    </form>
+
+    {% if result %}
+    <div class="result">
+        Prediction Result: {{ result }}
+    </div>
+    {% endif %}
+
+    <br>
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

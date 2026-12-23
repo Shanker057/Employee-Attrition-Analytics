@@ -1,0 +1,167 @@
+
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Employee Attrition Analytics{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Employee Attrition Dashboard</h1>
+
+<p class="page-description">
+    Overview of employee attrition patterns and workforce statistics.
+</p>
+
+<!-- Employee Statistics -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <h3>Total Employees</h3>
+        <h2>{{ total_employees }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Employees Left</h3>
+        <h2>{{ employees_left }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Employees Stayed</h3>
+        <h2>{{ employees_stayed }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Attrition Rate</h3>
+        <h2>{{ attrition_rate }}%</h2>
+    </div>
+
+</div>
+
+<!-- Department Table -->
+
+<div class="dashboard-section">
+
+    <h2>Department-wise Attrition</h2>
+
+    <table>
+        <tr>
+            <th>Department</th>
+            <th>Total Employees</th>
+            <th>Employees Left</th>
+            <th>Attrition Rate</th>
+        </tr>
+
+        {% for row in department %}
+        <tr>
+            <td>{{ row["Department"] }}</td>
+            <td>{{ row["Total_Employees"] }}</td>
+            <td>{{ row["Employees_Left"] }}</td>
+            <td>{{ "%.2f"|format(row["Attrition_Rate"]) }}%</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+<!-- Job Role Table -->
+
+<div class="dashboard-section">
+
+    <h2>Job Role-wise Attrition</h2>
+
+    <table>
+        <tr>
+            <th>Job Role</th>
+            <th>Total Employees</th>
+            <th>Employees Left</th>
+            <th>Attrition Rate</th>
+        </tr>
+
+        {% for row in job_role %}
+        <tr>
+            <td>{{ row["JobRole"] }}</td>
+            <td>{{ row["Total_Employees"] }}</td>
+            <td>{{ row["Employees_Left"] }}</td>
+            <td>{{ "%.2f"|format(row["Attrition_Rate"]) }}%</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+<!-- Age Table -->
+
+<div class="dashboard-section">
+
+    <h2>Age-wise Attrition</h2>
+
+    <table>
+        <tr>
+            <th>Age Group</th>
+            <th>Total Employees</th>
+            <th>Employees Left</th>
+            <th>Attrition Rate</th>
+        </tr>
+
+        {% for row in age %}
+        <tr>
+            <td>{{ row["Age_Group"] }}</td>
+            <td>{{ row["Total_Employees"] }}</td>
+            <td>{{ row["Employees_Left"] }}</td>
+            <td>{{ "%.2f"|format(row["Attrition_Rate"]) }}%</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+<!-- Salary Table -->
+
+<div class="dashboard-section">
+
+    <h2>Salary-wise Attrition</h2>
+
+    <table>
+        <tr>
+            <th>Salary Group</th>
+            <th>Total Employees</th>
+            <th>Employees Left</th>
+            <th>Attrition Rate</th>
+        </tr>
+
+        {% for row in salary %}
+        <tr>
+            <td>{{ row["Salary_Band"] }}</td>
+            <td>{{ row["Total_Employees"] }}</td>
+            <td>{{ row["Employees_Left"] }}</td>
+            <td>{{ "%.2f"|format(row["Attrition_Rate"]) }}%</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+<!-- Interactive Charts -->
+
+<div class="dashboard-section">
+    <h2>Department-wise Attrition Chart</h2>
+    {{ department_chart | safe }}
+</div>
+
+<div class="dashboard-section">
+    <h2>Job Role-wise Attrition Chart</h2>
+    {{ job_chart | safe }}
+</div>
+
+<div class="dashboard-section">
+    <h2>Age-wise Attrition Chart</h2>
+    {{ age_chart | safe }}
+</div>
+
+<div class="dashboard-section">
+    <h2>Salary-wise Attrition Chart</h2>
+    {{ salary_chart | safe }}
+</div>
+
+{% endblock %}

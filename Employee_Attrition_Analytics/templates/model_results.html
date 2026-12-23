@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Model Performance Results</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #243b55;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .value {
+            font-size: 30px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 14px;
+            text-align: center;
+        }
+
+        th {
+            background: #243b55;
+            color: white;
+        }
+
+        .section {
+            margin-top: 35px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Logistic Regression Model Results</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>Model Accuracy</h2>
+            <div class="value">{{ accuracy }}%</div>
+        </div>
+
+        <div class="card">
+            <h2>ROC-AUC Score</h2>
+            <div class="value">{{ roc_score }}</div>
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Confusion Matrix</h2>
+
+        <table>
+            <tr>
+                <th></th>
+                <th>Predicted Stayed</th>
+                <th>Predicted Left</th>
+            </tr>
+
+            <tr>
+                <th>Actual Stayed</th>
+                <td>{{ matrix[0][0] }}</td>
+                <td>{{ matrix[0][1] }}</td>
+            </tr>
+
+            <tr>
+                <th>Actual Left</th>
+                <td>{{ matrix[1][0] }}</td>
+                <td>{{ matrix[1][1] }}</td>
+            </tr>
+        </table>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Classification Report</h2>
+
+        <table>
+            <tr>
+                <th>Category</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1-Score</th>
+            </tr>
+
+            <tr>
+                <td>Stayed</td>
+                <td>{{ "%.2f"|format(report["Stayed"]["precision"]) }}</td>
+                <td>{{ "%.2f"|format(report["Stayed"]["recall"]) }}</td>
+                <td>{{ "%.2f"|format(report["Stayed"]["f1-score"]) }}</td>
+            </tr>
+
+            <tr>
+                <td>Left</td>
+                <td>{{ "%.2f"|format(report["Left"]["precision"]) }}</td>
+                <td>{{ "%.2f"|format(report["Left"]["recall"]) }}</td>
+                <td>{{ "%.2f"|format(report["Left"]["f1-score"]) }}</td>
+            </tr>
+
+            <tr>
+                <td>Macro Average</td>
+                <td>{{ "%.2f"|format(report["macro avg"]["precision"]) }}</td>
+                <td>{{ "%.2f"|format(report["macro avg"]["recall"]) }}</td>
+                <td>{{ "%.2f"|format(report["macro avg"]["f1-score"]) }}</td>
+            </tr>
+
+            <tr>
+                <td>Weighted Average</td>
+                <td>{{ "%.2f"|format(report["weighted avg"]["precision"]) }}</td>
+                <td>{{ "%.2f"|format(report["weighted avg"]["recall"]) }}</td>
+                <td>{{ "%.2f"|format(report["weighted avg"]["f1-score"]) }}</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <a href="/download-predictions" class="back">
+    Download Prediction Results (CSV)
+</a>
+
+<a href="/dashboard" class="back">
+    Back to Dashboard
+</a>
+
+</div>
+
+</body>
+</html>

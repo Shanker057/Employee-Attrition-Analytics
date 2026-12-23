@@ -1,0 +1,53 @@
+
+{% extends "base.html" %}
+
+{% block title %}Prediction History | Employee Attrition Analytics{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Employee Prediction History</h1>
+
+<p class="page-description">
+    View all previously generated employee attrition predictions.
+</p>
+
+<div class="dashboard-section">
+
+    {% if records %}
+
+    <table>
+        <tr>
+            <th>Age</th>
+            <th>Department</th>
+            <th>Job Role</th>
+            <th>Monthly Income</th>
+            <th>Prediction</th>
+            <th>Attrition Probability</th>
+            <th>Prediction Date</th>
+        </tr>
+
+        {% for row in records %}
+        <tr>
+            <td>{{ row["Age"] }}</td>
+            <td>{{ row["Department"] }}</td>
+            <td>{{ row["JobRole"] }}</td>
+            <td>{{ row["MonthlyIncome"] }}</td>
+            <td>{{ row["Prediction"] }}</td>
+            <td>{{ "%.2f"|format(row["Attrition_Probability"] * 100) }}%</td>
+            <td>{{ row["Prediction_Date"] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <p>No prediction history available yet.</p>
+
+    {% endif %}
+
+</div>
+
+<a href="/dashboard" class="back">Back to Dashboard</a>
+
+{% endblock %}

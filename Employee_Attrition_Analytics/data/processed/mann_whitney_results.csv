@@ -1,0 +1,6 @@
+Variable,U_Statistic,P_Value,Result
+Age,106859.0,5.304342075341702e-11,Significant
+MonthlyIncome,100620.5,2.950830917288873e-14,Significant
+YearsAtCompany,102582.0,2.916191369956416e-13,Significant
+TotalWorkingYears,100567.0,2.399569364798952e-14,Significant
+DistanceFromHome,164225.5,0.0023870470273627984,Significant
